@@ -16,7 +16,7 @@ index=botsv1 imreallynotbatman.com | stats count by sourcetype | eventstats sum(
 ```
 
 
-<img width="1875" height="612" alt="image" src="https://github.com/user-attachments/assets/1ba19ff9-2082-4045-a329-3d806f2ea24a" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/1.png)
 
 
 
