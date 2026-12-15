@@ -4,8 +4,6 @@
 
 **This walkthrough contains all of the questions from the CTF.**
 
-I took the questions from `https://samsclass.info/50/proj/botsv2.htm`.
-
 You can download the dataset from `https://github.com/splunk/botsv2` and make your own lab and take the challenge. 
 
 
