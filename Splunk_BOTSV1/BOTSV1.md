@@ -26,7 +26,7 @@ index=botsv1 imreallynotbatman.com sourcetype=suricata
 | sort -count
 ```
 
-<img width="1877" height="533" alt="image" src="https://github.com/user-attachments/assets/2807e110-ce0f-4d02-a501-15c0f3ed876f" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/2.png)
 
 As an external IP, 40.80.148.42, had the highest volume in the search results, it appeared to be the attacker's IP that did the vulnerability scan. The information could be analyzed again in stream:http sourcetype as it was the main log source.
 
@@ -38,7 +38,7 @@ index=botsv1 imreallynotbatman.com sourcetype=stream:http
 ```
 
 
-<img width="1892" height="536" alt="image" src="https://github.com/user-attachments/assets/763dc7e2-9c63-4f90-9b0c-8fdcca1bed5c" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/3.png)
 
 40.80.148.42 consistently appeared as the highest volume across both sourcetypes.
 
@@ -49,7 +49,7 @@ index=botsv1 imreallynotbatman.com sourcetype=suricata src="40.80.148.42"
 | stats values(src), values(signature)
 ```
 
-<img width="1848" height="818" alt="image" src="https://github.com/user-attachments/assets/1beb8998-2a29-4d2e-86c5-be44a5f1901c" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/4.png)
 
 
 The log sources related to source IP, 40.80.148.42, matched multiple suricata scanning signatures, confirming 40.80.148.42 was the attacker's IP. 
@@ -74,8 +74,7 @@ After doing deep analysis and reading the logs, the name was found in 'src_heade
 index=botsv1 imreallynotbatman.com sourcetype="stream:http" src_ip="40.80.148.42"
 | stats values(src_ip) values(src_headers)
 ```
-
-<img width="1882" height="731" alt="image" src="https://github.com/user-attachments/assets/9f36540e-cb6d-4c82-8d58-21fbe302eee5" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/5.png)
 
 
 
@@ -102,12 +101,12 @@ index=botsv1 src =40.80.148.42 imreallynotbatman (dest="192.168.250.70") sourcet
 |sort -count
 ```
 
-<img width="1881" height="835" alt="image" src="https://github.com/user-attachments/assets/561b3ffa-d70e-4080-a8f1-92f3570de6cb" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/6.png)
 
 'joomla' could be seen across multiple uri paths and as we all know, joomla is one of the most widely used CMS.
 
 
-<img width="1152" height="467" alt="image" src="https://github.com/user-attachments/assets/2081817b-0570-40a8-a734-c6b06e02930a" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/7.png)
 
 
 
@@ -140,7 +139,7 @@ index=botsv1 sourcetype=suricata  src_ip="192.168.250.70" status="200"
 ```
 
 
-<img width="1875" height="553" alt="image" src="https://github.com/user-attachments/assets/ad01e015-7a0c-48d2-a340-489a09931eaf" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/8.png)
 
 
 Suricata showed that destination IPs connected from the web server. The IP, '108.161.187.134', was investigated first.
@@ -151,7 +150,7 @@ index=botsv1 sourcetype=suricata  src_ip="192.168.250.70" dest_ip="108.161.187.1
 |stats count by status, http.hostname, src_ip, dest_ip
 ```
 
-<img width="1872" height="398" alt="image" src="https://github.com/user-attachments/assets/88ed0299-58fa-41c8-acbb-626467347511" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/9.png)
 
 
 
@@ -166,7 +165,7 @@ index=botsv1 sourcetype=suricata  src_ip="192.168.250.70" dest_ip="23.22.63.114"
 ```
 
 
-<img width="1880" height="508" alt="image" src="https://github.com/user-attachments/assets/45cac322-dfad-44e3-b5a5-b85de6026b72" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/10.png)
 
 
 Let's investigate in stream:http and fortigate_utm source to confirm the information.
@@ -177,7 +176,7 @@ index=botsv1 sourcetype=stream:http  src_ip="192.168.250.70" dest_ip="23.22.63.1
 |stats count by src_headers, src_port, src_ip, dest_port, dest_ip
 ```
 
-<img width="1866" height="581" alt="image" src="https://github.com/user-attachments/assets/3015f11f-6c23-4488-9572-74a23263b460" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/11.png)
 
 The suspicious domain and the file were found out.
 
@@ -189,7 +188,7 @@ index=botsv1 sourcetype=fgt_utm 192.168.250.70 NOT dest=192.168.250.70 category=
 |stats count by dest
 ```
 
-<img width="1868" height="402" alt="image" src="https://github.com/user-attachments/assets/6df5f200-f1d5-4d86-9f5b-a58093bd5e91" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/12.png)
 
 
 
@@ -198,7 +197,7 @@ index=botsv1 sourcetype=fgt_utm  src="192.168.250.70" dest="23.22.63.114"
 | stats count by _time, src, src_port, dest, dest_port, url, action
 ```
 
-<img width="1863" height="667" alt="image" src="https://github.com/user-attachments/assets/64102718-a35d-4596-a9d9-6155f24be17d" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/13.png)
 
 As the information found was consistent across the three sourcetypes, the malicious file was confirmed.
 
@@ -224,8 +223,7 @@ A DNS transaction has two main parts, the domain name asked for (name{} or query
 index=botsv1 sourcetype=stream:dns answer="23.22.63.114"
 | stats values(name{})
 ```
-
-<img width="1880" height="397" alt="image" src="https://github.com/user-attachments/assets/b3ec8f57-bbbd-4f36-a7a8-4746f7f4e960" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/14.png)
 
 
 **Note: Attackers use dynamic dns services like jumpingcrab.com because the domain-to-IP mapping changes dynamically in order to bypass static IP-based blocking.**
@@ -247,7 +245,7 @@ Because of this, OSINT had to be relied on. There were two external IPs related 
 
 Searched them on virustotal and found this
 
-<img width="1360" height="810" alt="image" src="https://github.com/user-attachments/assets/4b70ed51-479e-4614-b520-5215e7ecdb2f" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/15.png)
 
 23.22.63.114 IP was related to the attacker's domains and thus..
 
@@ -274,8 +272,7 @@ index=botsv1 imreallynotbatman dest="192.168.250.70" sourcetype=stream:http
 |sort -count
 ```
 
-<img width="1877" height="682" alt="image" src="https://github.com/user-attachments/assets/0d8709d2-c42e-4f87-8379-fd3a851e4bd9" />
-
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/16.png)
 
 The http POST requests were the most commonly occurred as expected.
 
@@ -293,7 +290,7 @@ Content-Type from the client being the attacker, must be 'application/x-www-form
 index=botsv1 imreallynotbatman dest="192.168.250.70" sourcetype=stream:http http_method=POST form_data=*username*passwd*  cs_content_type="application/x-www-form-urlencoded" | table  _time, url, form_data
 ```
 
-<img width="1872" height="847" alt="image" src="https://github.com/user-attachments/assets/eaf4f0bd-f799-414e-bd25-71810313cdb6" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/17.png)
 
 
 
@@ -304,8 +301,7 @@ Finding the src_ip that did the brute force attack
 index=botsv1 imreallynotbatman dest="192.168.250.70" sourcetype=stream:http http_method=POST form_data=*username*passwd*  cs_content_type="application/x-www-form-urlencoded" | stats  count by  src_ip
 ```
 
-<img width="1876" height="400" alt="image" src="https://github.com/user-attachments/assets/9433c644-c8ee-45d3-8160-9e0975cc855d" />
-
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/18.png)
 
 As '23.22.63.114' had the highest counts for the http POST requests, it had been identified as the one that did the brute forcing.
 
@@ -338,18 +334,16 @@ index=botsv1 sourcetype=stream:http dest="192.168.250.70" http_method=POST  "con
 | stats count by part_filename{}
 ```
 
-
-<img width="1873" height="442" alt="image" src="https://github.com/user-attachments/assets/86577bc0-efc4-4ee6-835b-76feba0dfe1f" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/19.png)
 
 
 Seeing in the raw log to know the detailed information..
 
-<img width="1918" height="168" alt="image" src="https://github.com/user-attachments/assets/359c3abd-e67e-44cc-87e0-306c2a3d2d23" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/20.png)
 
 
 
-<img width="1247" height="701" alt="image" src="https://github.com/user-attachments/assets/7dc9fed4-97a7-4d4e-9e38-97b05ca10e03" />
-
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/21.png)
 
 ```
 index=botsv1 sourcetype=stream:http "install_package" "agent.php"
@@ -357,7 +351,7 @@ index=botsv1 sourcetype=stream:http "install_package" "agent.php"
 ```
 
 
-<img width="1881" height="515" alt="image" src="https://github.com/user-attachments/assets/d82b8807-4014-4435-85ea-0f228211154c" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/22.png)
 
 
 
@@ -390,7 +384,7 @@ index=botsv1 sourcetype="xmlwineventlog:microsoft-windows-sysmon/operational" Ev
 ```
 
 
-<img width="1872" height="405" alt="image" src="https://github.com/user-attachments/assets/4a4f7ac6-1493-46d6-ba6a-fec882d7ea42" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/23.png)
 
 
 **Answer: AAE3F5A29935E6ABCC2C2754D12A9AF0**
@@ -407,14 +401,14 @@ GCPD reported that common TTPs (Tactics, Techniques, Procedures) for the Po1s0n1
 As the IPs that attacked the web server are '40.80.148.42' and '23.22.63.114', I tried to search for them in VirusTotal first and found the file with a name containing 'screensaver' that showed it being used for spear phishing attacks.
 
 
-<img width="1581" height="845" alt="image" src="https://github.com/user-attachments/assets/f4abcf27-93bb-4a6f-8b98-4e9de86d99aa" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/24.png)
 
 
  **Filename: 'MirandaTateScreensaver.scr.exe'**
 
  I found the SHA256 hash of the file in 'hybrid-analysis.com'.
 
- <img width="1292" height="646" alt="image" src="https://github.com/user-attachments/assets/b4bc1637-600b-4f03-9eba-e28bcf52c273" />
+ ![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/25.png)
 
 
 **Answer: 9709473ab351387aab9e816eff3910b9f28a7a70202e250ed46dba8f820f34a8**
@@ -430,8 +424,7 @@ What special hex code is associated with the customized malware discussed in que
 
 As the hex code is associated with the customized malware, I tried searching about that using its hash in the comment sections of that malware in VirusTotal
 
-
-<img width="1792" height="498" alt="image" src="https://github.com/user-attachments/assets/fbea492e-31ad-45d0-898e-857dc33eccc9" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/26.png)
 
 
 The person who did the comment is Ryan Kovar, who is a person related to Splunk. Try searching for who he is.
@@ -439,7 +432,7 @@ The person who did the comment is Ryan Kovar, who is a person related to Splunk.
 
 After that, I tried to decode the hexcode to strings using cyberchef, The Cyber Swiss Army Knife - a web app for encryption, encoding, compression and data analysis at 'https://gchq.github.io/CyberChef/'.
 
-<img width="1905" height="565" alt="image" src="https://github.com/user-attachments/assets/93f81c20-d807-43aa-9b47-5f65fcec4c28" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/27.png)
 
 
 **Answer: 53 74 65 76 65 20 42 72 61 6e 74 27 73 20 42 65 61 72 64 20 69 73 20 61 20 70 6f 77 65 72 66 75 6c 20 74 68 69 6e 67 2e 20 46 69 6e 64 20 74 68 69 73 20 6d 65 73 73 61 67 65 20 61 6e 64 20 61 73 6b 20 68 69 6d 20 74 6f 20 62 75 79 20 79 6f 75 20 61 20 62 65 65 72 21 21 21**
@@ -466,7 +459,7 @@ index=botsv1 imreallynotbatman dest="192.168.250.70" sourcetype=stream:http http
 
 Sorting the time to get the first attempt gave me the answer.
 
-<img width="1862" height="850" alt="image" src="https://github.com/user-attachments/assets/c4399f66-4977-4c4b-a127-bbe97a06852f" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/28.png)
 
 
 **Answer: 12345678**
@@ -493,8 +486,7 @@ index=botsv1 imreallynotbatman dest="192.168.250.70" sourcetype=stream:http http
 
 ```
 
-<img width="1885" height="836" alt="image" src="https://github.com/user-attachments/assets/4ca22d6f-b824-4651-868f-7499b657375e" />
-
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/29.png)
 
 There was a coldplay.csv file in the dataset and I found it.
 
@@ -506,7 +498,7 @@ We can also get a list of coldplay songs from wikipedia and put them in a custom
 ```
 
 
-<img width="1898" height="843" alt="image" src="https://github.com/user-attachments/assets/3e790248-e75e-434d-90d3-09906eb0ede9" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/30.png)
 
 
 
@@ -523,7 +515,7 @@ Changing the names of songs to the lowercase.
 ```
 
 
-<img width="1853" height="827" alt="image" src="https://github.com/user-attachments/assets/ea1d2135-c384-450b-a38b-3ce5e530fb5e" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/31.png)
 
 
 
@@ -541,8 +533,7 @@ index=botsv1 imreallynotbatman dest="192.168.250.70" sourcetype=stream:http http
 | lookup coldplay.csv song as password OUTPUTNEW song  
 | search song=* | table song
 ```
-
-<img width="1875" height="631" alt="image" src="https://github.com/user-attachments/assets/bb971fe5-e627-471d-9295-5884802f5d3d" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/32.png)
 
 
 
@@ -570,7 +561,7 @@ index=botsv1 sourcetype=stream:http form_data=*username*passwd* dest_ip=192.168.
 
 I used values() function to the 'src' fields to see the unique source IP values related to 'userpassword' field.
 
-<img width="1878" height="852" alt="image" src="https://github.com/user-attachments/assets/03a6f25c-26e6-4249-9008-4ebe77add8a8" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/33.png)
 
 
 Both '40.80.148.42' and '23.22.63.114' were found as the same count number '1' for the password 'batman'. That meant that the brute force attack was successful with the password 'batman' with the IP '23.22.63.114' and the '40.80.148.42' IP was used for logging in to the joomla CMS. The 'uri' field was confirmed to know whether the successful authentication granted access the attacker to the administrator portal."
@@ -584,7 +575,7 @@ index=botsv1 sourcetype=stream:http form_data=*username*passwd* dest_ip=192.168.
 ```
 
 
-<img width="1877" height="471" alt="image" src="https://github.com/user-attachments/assets/97b7db66-704d-472e-82fa-0b9d12b648c8" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/34.png)
 
 
 **Note: Status code 303 meant the server successfully processed the credential payload and it was redirecting the attacker to the admin dash board page of joomla CMS."**
@@ -618,7 +609,7 @@ index=botsv1 sourcetype=stream:http http_method=POST
 ```
 
 
-<img width="1871" height="536" alt="image" src="https://github.com/user-attachments/assets/ed28fc5f-cc2f-4fc3-a075-8ddc0e52aa46" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/35.png)
 
 
 **Answer: 6**
@@ -644,7 +635,7 @@ index=botsv1 sourcetype=stream:http
 ```
 
 
-<img width="1867" height="522" alt="image" src="https://github.com/user-attachments/assets/f8ad9656-c633-43c4-98e2-b5913b0dae3b" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/36.png)
 
 
 As expected, the two events were found.
@@ -671,7 +662,7 @@ index=botsv1 sourcetype=stream:http form_data=*username*passwd*
 ```
 
 
-<img width="1867" height="526" alt="image" src="https://github.com/user-attachments/assets/15278b00-b96b-40a9-b3b1-d97124faf041" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/37.png)
 
 
 
@@ -696,7 +687,7 @@ index=botsv1 sourcetype=stream:http form_data=*username*passwd*
 ```
 
 
-<img width="1872" height="471" alt="image" src="https://github.com/user-attachments/assets/c2a64c13-7b95-44ee-9d3c-30db183a05f8" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/38.png)
 
 
 **Answer: 412**
@@ -725,7 +716,7 @@ index=botsv1 "we8105desk" sourcetype="stream:dns"  "name{}"="we8105desk.waynecor
 ```
 
 
-<img width="1880" height="421" alt="image" src="https://github.com/user-attachments/assets/1f392846-a866-469d-8b03-61603cd9171b" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/39.png)
 
 
 **Answer: 192.168.250.100**
@@ -747,7 +738,7 @@ index=botsv1 sourcetype=suricata 192.168.250.100 signature=*Cerber*
 ```
 
 
-<img width="1883" height="525" alt="image" src="https://github.com/user-attachments/assets/0a01b9c7-f897-4964-ae81-2a5bcaea8490" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/40.png)
 
 
 Signature ID '2816763' with the name having 'Cerber' having the lowest count as '1' could be seen.
@@ -783,7 +774,7 @@ index=botsv1 sourcetype=suricata 192.168.250.100 signature=*Cerber*
 | stats count by _time signature alert.signature_id
 ```
 
-<img width="1883" height="602" alt="image" src="https://github.com/user-attachments/assets/360830e4-beb7-4c73-8116-a1ce438a9f64" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/41.png)
 
 The timeline were from `16:49:24 to 17:15:12` on 24th Aug, 2016.
 
@@ -796,7 +787,7 @@ index=botsv1 sourcetype="stream:dns" src=192.168.250.100  record_type=A
 | stats  count by _time query{} 
 ```
 
-<img width="1872" height="846" alt="image" src="https://github.com/user-attachments/assets/7830ba63-c438-4432-9468-d75101166353" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/42.png)
 
 
 The queries for the legitimate domains and protocols, isatap, wpad, microsoft.com, waynecorpinc.local, bing.com, windows.com and msftncsi.com were filtered out again. 
@@ -817,7 +808,7 @@ index=botsv1 sourcetype=stream:DNS src=192.168.250.100 record_type=A NOT(query{}
 ```
 
 
-<img width="1877" height="577" alt="image" src="https://github.com/user-attachments/assets/5ea3bca8-b3f0-4f9f-9641-20f43331ed2a" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/43.png)
 
 
 Found the domain being 'cerberhhyed5frqa.xmfir0.win'
@@ -842,22 +833,20 @@ index=botsv1 sourcetype=stream:DNS src=192.168.250.100 record_type=A NOT (query{
 | sort +_time
 ```
 
-
-<img width="1872" height="667" alt="image" src="https://github.com/user-attachments/assets/245676c3-21e4-4af5-a3e6-19470547984c" />
-
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/44.png)
 
 'solidaritedeproximite.org' was founded at `16:48:12` on 2016-08-24.
 When it was searched in google...
 
-<img width="1137" height="398" alt="image" src="https://github.com/user-attachments/assets/871627f4-7d9d-4417-9af5-8bcf884f357e" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/45.png)
 
 Searching in 'whoisrecord'
 
-<img width="1135" height="642" alt="image" src="https://github.com/user-attachments/assets/dc83a58c-4d33-430a-8679-cff1de02e726" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/46.png)
 
 Registrar is 'OVH, SAS OVH sas' and when it was searched in google, it showed as cloud computing in France.
 
-<img width="677" height="381" alt="image" src="https://github.com/user-attachments/assets/1b35027d-311b-4ba4-8154-8df646d6f347" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/47.png)
 
 Because of this, I could conclude that the attacker used the cloud computing service to mask his identity and that it is located in France. Another question occurred in my mind as 'why would the victim browse normally to the France domain though even there were security policies in his coporation'.
 
@@ -890,7 +879,7 @@ index=botsv1 we8105desk sourcetype="xmlwineventlog:microsoft-windows-sysmon/oper
 | table host ParentCommandLine CommandLine ParentImage Image
 ```
 
-<img width="1893" height="660" alt="image" src="https://github.com/user-attachments/assets/219981fd-0c92-40e7-843e-fee23710ab08" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/48.png)
 
 I could find the vbs script name as '%APPDATA%\%RANDOM%.vbs' in the 'CommandLine' field.
 
@@ -903,7 +892,7 @@ index=botsv1 we8105desk sourcetype="xmlwineventlog:microsoft-windows-sysmon/oper
 | table _time length CommandLine
 ```
 
-<img width="1882" height="842" alt="image" src="https://github.com/user-attachments/assets/d9614b3b-8938-4a4f-b337-d12e733ae839" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/49.png)
 
 
 
@@ -939,8 +928,7 @@ index=botsv1 sourcetype="winregistry" USBSTOR friendlyname host="we8105desk"
 | table host registry_path registry_key_name registry_type registry_value_name registry_value_data
 ```
 
-
-<img width="1876" height="431" alt="image" src="https://github.com/user-attachments/assets/5da7d383-7942-42d4-8b8d-f111f48c4b27" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/50.png)
 
 
 Found the name as 'MIRANDA_PRI'
@@ -963,7 +951,7 @@ index=botsv1 we8105desk sourcetype="stream:smb" src_ip=192.168.250.100
 ```
 
 
-<img width="1878" height="412" alt="image" src="https://github.com/user-attachments/assets/78e2a703-bd30-4912-8c7a-5f1009fbe5d9" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/51.png)
 
 
 As 192.168.250.100 was connecting to 192.168.250.20 and its smb port, 445, with its ephemeral source port, it could be the file server.
@@ -977,7 +965,7 @@ index=botsv1 we8105desk sourcetype="xmlwineventlog:microsoft-windows-sysmon/oper
 ```
 
 
-<img width="1882" height="767" alt="image" src="https://github.com/user-attachments/assets/bdf28d06-22dd-440f-a71f-71b17a329965" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/52.png)
 
 
 I got the server name: we9041srv
@@ -990,11 +978,10 @@ The data related to fileshare could be found in Windows Registry Logs.
 index=botsv1 sourcetype=WinRegistry host=we8105desk fileshare
 | stats count by host registry_type registry_key_name registry_path
 ```
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/53.png)
 
-<img width="1875" height="472" alt="image" src="https://github.com/user-attachments/assets/33e3e8d6-3100-403e-beb0-cbbdfb20f361" />
 
-
-<img width="1875" height="466" alt="image" src="https://github.com/user-attachments/assets/a0ca11c6-4fd2-4d3c-96c0-c203e0825f25" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/54.png)
 
 
 Registry path had the IP '192.168.250.20' in the registry path for the file shares from Bob Smith's machine and it showed that the server name was we9041srv. I could conclude the IP as...
@@ -1025,8 +1012,7 @@ index=botsv1  we9041srv sourcetype="wineventlog:security" *.PDF Account_Name="bo
 ```
 
 
-<img width="1882" height="701" alt="image" src="https://github.com/user-attachments/assets/1130d58b-8355-4286-b483-c18b1cd8cd6f" />
-
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/55.png)
 
 **Answer: 257**
 
@@ -1049,7 +1035,7 @@ index=botsv1 sourcetype="xmlwineventlog:microsoft-windows-sysmon/operational" Im
 ```
 
 
-<img width="1881" height="516" alt="image" src="https://github.com/user-attachments/assets/e64774be-aea5-445b-a21e-e5b0cff9f4f9" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/56.png)
 
 
 I knew the parent process id being 1476 and the process 'C:\Windows\SysWOW64\cmd.exe'. Using this information, I filtered the search to the scope of just that id and the process as the child.
@@ -1059,7 +1045,7 @@ I knew the parent process id being 1476 and the process 'C:\Windows\SysWOW64\cmd
 index=botsv1 sourcetype=XmlWinEventLog:Microsoft-Windows-Sysmon/Operational (ProcessId=1476 AND Image="C:\\Windows\\SysWOW64\\cmd.exe") | stats count by  CommandLine ProcessId ParentProcessId ParentCommandLine
 ```
 
-<img width="1878" height="453" alt="image" src="https://github.com/user-attachments/assets/383c7608-54fd-4b88-8778-ca2ab8e61e30" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/57.png)
 
 
 As Wscript.exe was in the CommandLine and its ParentId was shown, the Parent process was Wscritp.exe and its Id being '3968'.
@@ -1085,7 +1071,7 @@ index=botsv1 we8105desk sourcetype="xmlwineventlog:microsoft-windows-sysmon/oper
 ```
 
 
-<img width="1882" height="440" alt="image" src="https://github.com/user-attachments/assets/c0ad1c72-ce3c-4103-8c95-a97fd73a2930" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/58.png)
 
 
 
@@ -1100,7 +1086,7 @@ index=botsv1 we8105desk sourcetype="xmlwineventlog:microsoft-windows-sysmon/oper
 ```
 
 
-<img width="1895" height="855" alt="image" src="https://github.com/user-attachments/assets/fa1157a7-9429-425d-948e-57f364704b6e" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/59.png)
 
 
 The time of 'osk.exe' was after 'Miranda_Tate_unveiled.dotm' being run.
@@ -1113,7 +1099,7 @@ index=botsv1 we8105desk sourcetype="xmlwineventlog:microsoft-windows-sysmon/oper
 | table _time host Image TargetFilename
 ```
 
-<img width="1877" height="362" alt="image" src="https://github.com/user-attachments/assets/31a9f4c4-dd4a-4058-9f5f-66531aa3af49" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/60.png)
 
 Owing to osk.exe being a legitimate name but created under the path 'C:\\Users\\bob.smith.WAYNECORPINC\\AppData\\Roaming\\{35ACA89F-933F-6A5D-2776-A3589FB99832}\\osk.exe' after the malicious dotm file was run, I could conclude that osk.exe was the ransomware file and it encrypted the dotm file as well from the result of the EventID 2.
 
@@ -1127,7 +1113,7 @@ index=botsv1 sourcetype="xmlwineventlog:microsoft-windows-sysmon/operational"  h
 ```
 
 
-<img width="1878" height="846" alt="image" src="https://github.com/user-attachments/assets/b8aa0938-81a2-4c9d-be91-0457ec536712" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/61.png)
 
 
 
@@ -1155,7 +1141,7 @@ index=botsv1 sourcetype=stream:DNS src=192.168.250.100 "solidaritedeproximite.or
 ```
 
 
-<img width="1870" height="488" alt="image" src="https://github.com/user-attachments/assets/3f9b2648-b47b-49ea-991d-d83622d85a70" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/62.png)
 
 
 I found its IP as '37.187.37.150'.
@@ -1169,7 +1155,7 @@ index=botsv1 sourcetype="xmlwineventlog:microsoft-windows-sysmon/operational" ho
 ```
 
 
-<img width="1871" height="362" alt="image" src="https://github.com/user-attachments/assets/f15be0e5-cf9e-424c-a8b8-8efa6b1c33f9" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/63.png)
 
 
 SourceHostname,we8105desk.waynecorpinc.local, connected to the	DestinationHostname, dedie73.olfsoft.net having the same IP '37.187.37.150' using 'C:\Windows\SysWOW64\wscript.exe'.
@@ -1183,7 +1169,7 @@ Finally, the data was investigated in 'stream:http' as it would show the downloa
 index=botsv1 src=192.168.250.100  sourcetype="stream:http" dest="37.187.37.150"   | stats  count by http_method url status
 ```
 
-<img width="1867" height="332" alt="image" src="https://github.com/user-attachments/assets/3c79426e-3189-4253-ade0-cbcf2e36deb6" />
+![](https://github.com/mintheinkhinemtk/Splunk_BOTS_Labs/blob/main/Splunk_BOTSV1/screenshots/64.png)
 
 Finally found the only one file downloaded.
 
